@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form App</title>
+</head>
+<body style="text-align:center;margin-top:100px;">
+
+<h2>AWS Form</h2>
+
+<form onsubmit="submitForm(event)">
+    <input type="text" id="name" placeholder="Enter Name" required><br><br>
+    <input type="email" id="email" placeholder="Enter Email" required><br><br>
+    <button type="submit">Submit</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+async function submitForm(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+
+    const res = await fetch("http://15.206.173.153:5000/submit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, email })
+    });
+
+    const data = await res.json();
+
+    document.getElementById("result").innerText = data.message;
+}
+</script>
+
+</body>
+</html>
